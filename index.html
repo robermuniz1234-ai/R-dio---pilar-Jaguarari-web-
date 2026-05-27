@@ -1,0 +1,820 @@
+Aqui está o código HTML com os botões de redes sociais removidos, mantendo o nome da rádio em efeito 3D com sombra branca, a cor laranja e todos os outros elementos.
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Rádio Pilar Jaguarari Web | A rádio que faz a diferença</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
+      min-height: 100vh;
+      width: 100%;
+      background: #0a0a0a;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* FUNDO COM EFEITO DE TINTA DERRAMADA - cores vibrantes */
+    .paint-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* Camada base escura para dar contraste */
+    .paint-bg::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: 1;
+    }
+
+    /* Manchas de tinta derramada */
+    .paint-splash {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.65;
+      animation: splashFloat 12s ease-in-out infinite alternate;
+    }
+
+    /* Cores vibrantes: roxa, rosa choque, azul, vermelha, amarela */
+    .splash-purple {
+      background: radial-gradient(circle, #9b30ff, #4b0082);
+      width: 55vw;
+      height: 55vw;
+      top: -15%;
+      left: -20%;
+    }
+
+    .splash-hotpink {
+      background: radial-gradient(circle, #ff2d75, #ff1493);
+      width: 45vw;
+      height: 45vw;
+      bottom: 10%;
+      right: -10%;
+      animation-delay: -2s;
+    }
+
+    .splash-blue {
+      background: radial-gradient(circle, #1e90ff, #0044cc);
+      width: 50vw;
+      height: 50vw;
+      top: 30%;
+      left: 20%;
+      animation-delay: -4s;
+    }
+
+    .splash-red {
+      background: radial-gradient(circle, #ff3040, #cc0000);
+      width: 40vw;
+      height: 40vw;
+      bottom: 30%;
+      right: 15%;
+      animation-delay: -1s;
+    }
+
+    .splash-yellow {
+      background: radial-gradient(circle, #ffcc00, #ff9900);
+      width: 48vw;
+      height: 48vw;
+      top: 50%;
+      left: -10%;
+      animation-delay: -3s;
+    }
+
+    /* Manchas adicionais para mais naturalidade */
+    .splash-extra1 {
+      background: radial-gradient(circle, #ff69b4, #c71585);
+      width: 30vw;
+      height: 30vw;
+      top: 10%;
+      right: 20%;
+      animation-duration: 15s;
+    }
+
+    .splash-extra2 {
+      background: radial-gradient(circle, #ff8c00, #ff4500);
+      width: 35vw;
+      height: 35vw;
+      bottom: -5%;
+      left: 25%;
+      animation-duration: 18s;
+    }
+
+    @keyframes splashFloat {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.5;
+      }
+      100% {
+        transform: translate(30px, -20px) scale(1.15);
+        opacity: 0.75;
+      }
+    }
+
+    /* Gotas de tinta espalhadas */
+    .paint-drops {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .drop {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(8px);
+      opacity: 0.5;
+      animation: dropMove 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes dropMove {
+      0% { transform: translateY(0) scale(1); opacity: 0.3; }
+      100% { transform: translateY(30px) scale(1.1); opacity: 0.6; }
+    }
+
+    /* Container principal */
+    .player-container {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 100vh;
+      padding: 1.5rem;
+      text-align: center;
+      background: transparent;
+    }
+
+    /* Topo - Nome da rádio com EFEITO 3D e SOMBRA BRANCA */
+    .radio-header {
+      width: 100%;
+      text-align: center;
+      padding-top: clamp(1rem, 5vh, 2rem);
+    }
+
+    .title-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Container do texto com efeito 3D */
+    .radio-title {
+      font-size: clamp(1.8rem, 8vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Efeito 3D para RÁDIO PILAR - camadas sobrepostas + sombra branca */
+    .radio-title-main {
+      font-size: clamp(1.8rem, 8vw, 3.5rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFA500, #FF8C00, #FF6600, #FF4500);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      position: relative;
+      display: inline-block;
+      text-shadow: 
+        0 1px 0 #ffffff,
+        0 2px 0 rgba(255, 255, 255, 0.8),
+        0 3px 0 rgba(255, 255, 255, 0.6),
+        0 4px 0 rgba(255, 255, 255, 0.4),
+        0 5px 0 rgba(255, 255, 255, 0.2),
+        0 6px 0 rgba(200, 100, 0, 0.2),
+        0 7px 0 rgba(200, 100, 0, 0.15),
+        0 8px 0 rgba(200, 100, 0, 0.1),
+        0 10px 20px rgba(0, 0, 0, 0.3),
+        0 15px 25px rgba(0, 0, 0, 0.2);
+      transform: perspective(600px) rotateX(2deg);
+      transition: transform 0.2s ease;
+    }
+
+    .radio-title-main:hover {
+      transform: perspective(600px) rotateX(0deg) scale(1.02);
+    }
+
+    /* Efeito 3D para JAGUARARI WEB */
+    .radio-title-web {
+      font-size: clamp(1.4rem, 6vw, 2.4rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFA500, #FF8C00, #FF6600, #FF4500);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-top: 0.3rem;
+      display: inline-block;
+      text-shadow: 
+        0 1px 0 #ffffff,
+        0 2px 0 rgba(255, 255, 255, 0.7),
+        0 3px 0 rgba(255, 255, 255, 0.5),
+        0 4px 0 rgba(255, 255, 255, 0.3),
+        0 5px 0 rgba(200, 100, 0, 0.15),
+        0 6px 0 rgba(200, 100, 0, 0.1),
+        0 8px 15px rgba(0, 0, 0, 0.25);
+      transform: perspective(500px) rotateX(2deg);
+      transition: transform 0.2s ease;
+    }
+
+    .radio-title-web:hover {
+      transform: perspective(500px) rotateX(0deg) scale(1.02);
+    }
+
+    /* Versão alternativa com sombra branca mais intensa via pseudo-elemento */
+    .radio-title-main::before {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #FFA500, #FF8C00, #FF6600, #FF4500);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      z-index: -1;
+      text-shadow: none;
+      transform: translateZ(-5px);
+    }
+
+    /* Bolinha vermelha pulsante de AO VIVO */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ff2a2a;
+      border-radius: 30px;
+      padding: 0.3rem 0.9rem 0.3rem 0.75rem;
+      gap: 6px;
+      box-shadow: 0 0 12px rgba(255, 50, 50, 0.6);
+      transition: all 0.2s ease;
+      margin-left: 0.5rem;
+    }
+
+    .live-dot {
+      width: 12px;
+      height: 12px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      display: inline-block;
+      animation: livePulse 1.2s infinite ease-in-out;
+      box-shadow: 0 0 4px #ff8888;
+    }
+
+    .live-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: white;
+      text-transform: uppercase;
+      font-family: inherit;
+    }
+
+    @keyframes livePulse {
+      0% { opacity: 1; transform: scale(0.95); background-color: #ffffff; }
+      50% { opacity: 0.6; transform: scale(1.2); background-color: #ffdddd; }
+      100% { opacity: 1; transform: scale(0.95); background-color: #ffffff; }
+    }
+
+    /* Estado oculto para o badge (quando não está ao vivo) */
+    .live-badge.hidden-badge {
+      display: none;
+    }
+
+    /* Área central para o botão play */
+    .center-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      width: 100%;
+    }
+
+    /* BOTÃO PLAY - borda e ícone BRANCOS, fundo transparente */
+    .play-button {
+      width: clamp(160px, 35vw, 260px);
+      height: clamp(160px, 35vw, 260px);
+      border-radius: 50%;
+      border: 4px solid #FFFFFF;
+      background: transparent;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      position: relative;
+      color: #FFFFFF;
+      font-size: clamp(3rem, 10vw, 6rem);
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+      -webkit-tap-highlight-color: transparent;
+      backdrop-filter: blur(2px);
+    }
+
+    .play-button:hover {
+      transform: scale(1.05);
+      border-color: #FFEEDD;
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.6);
+    }
+
+    .play-button:active {
+      transform: scale(0.97);
+    }
+
+    /* Animação de pulsação branca suave */
+    @keyframes whitePulse {
+      0% { 
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5);
+        border-color: #FFFFFF;
+      }
+      70% { 
+        box-shadow: 0 0 0 20px rgba(255, 255, 255, 0);
+        border-color: #FFEEDD;
+      }
+      100% { 
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+        border-color: #FFFFFF;
+      }
+    }
+    .playing-pulse {
+      animation: whitePulse 1.8s infinite ease-out;
+    }
+
+    /* Slogan - A rádio que faz a diferença - COR PRATA METÁLICA (mantido) */
+    .slogan {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      padding: 0.6rem 1.4rem;
+      display: inline-block;
+      font-size: clamp(0.9rem, 4vw, 1.2rem);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-align: center;
+      max-width: 90%;
+      border-radius: 50px;
+      margin-top: 0.5rem;
+      /* Efeito prata metálico */
+      background: linear-gradient(135deg, #E8E8E8, #C0C0C0, #A8A8A8, #D4D4D4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 15px rgba(192, 192, 192, 0.5);
+      border: 1px solid rgba(192, 192, 192, 0.5);
+      box-shadow: 0 0 10px rgba(192, 192, 192, 0.3);
+    }
+
+    /* Controle de volume com alto-falante */
+    .volume-control {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 3vw, 14px);
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(12px);
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      margin-top: 0.8rem;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      border: 0.5px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .speaker-icon {
+      font-size: clamp(1rem, 4vw, 1.3rem);
+      color: #FFFFFF;
+      animation: speakerWave 1.5s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    @keyframes speakerWave {
+      0% { transform: scale(1); text-shadow: 0 0 0px rgba(255, 255, 255, 0.5); }
+      50% { transform: scale(1.08); text-shadow: 0 0 8px rgba(255, 255, 255, 0.8); }
+      100% { transform: scale(1); text-shadow: 0 0 0px rgba(255, 255, 255, 0.5); }
+    }
+
+    .volume-icon {
+      font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+      color: #DDDDDD;
+    }
+
+    input[type="range"] {
+      width: clamp(100px, 30vw, 150px);
+      height: 5px;
+      -webkit-appearance: none;
+      background: linear-gradient(90deg, #DDDDDD, #FFFFFF);
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 0 8px #ffffff;
+      border: 1px solid #cccccc;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      cursor: pointer;
+      border: none;
+    }
+
+    .error-message {
+      font-size: 0.75rem;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 40px;
+      padding: 0.3rem 1rem;
+      color: #FFE5CC;
+      margin-top: 0.8rem;
+      font-weight: 500;
+      max-width: 90%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .credit-line {
+      margin-top: 0.8rem;
+      margin-bottom: 1.2rem;
+      font-size: clamp(0.6rem, 2.5vw, 0.7rem);
+      color: #FFEFC0;
+      opacity: 0.8;
+      background: rgba(0,0,0,0.5);
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      display: inline-block;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Responsividade */
+    @media (min-width: 1920px) {
+      .play-button { width: 280px; height: 280px; font-size: 6rem; }
+      .slogan { font-size: 1.5rem; }
+      .radio-title-main { font-size: 4rem; }
+      .radio-title-web { font-size: 2.8rem; }
+    }
+
+    @media (max-width: 550px) {
+      .title-wrapper { gap: 0.4rem; }
+      .live-badge { padding: 0.2rem 0.7rem 0.2rem 0.6rem; }
+      .live-text { font-size: 0.65rem; }
+      .radio-title-main { text-shadow: 0 1px 0 #fff, 0 2px 0 rgba(255,255,255,0.7), 0 3px 0 rgba(255,255,255,0.5), 0 4px 5px rgba(0,0,0,0.2); }
+      .radio-title-web { text-shadow: 0 1px 0 #fff, 0 2px 0 rgba(255,255,255,0.7), 0 3px 3px rgba(0,0,0,0.2); }
+      .credit-line { margin-bottom: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FUNDO COM TINTA DERRAMADA: cores variadas -->
+  <div class="paint-bg">
+    <div class="paint-splash splash-purple"></div>
+    <div class="paint-splash splash-hotpink"></div>
+    <div class="paint-splash splash-blue"></div>
+    <div class="paint-splash splash-red"></div>
+    <div class="paint-splash splash-yellow"></div>
+    <div class="paint-splash splash-extra1"></div>
+    <div class="paint-splash splash-extra2"></div>
+    
+    <!-- Gotas de tinta espalhadas -->
+    <div class="paint-drops" id="paintDrops"></div>
+  </div>
+
+  <div class="player-container">
+    <!-- Nome da rádio no TOPO, com EFEITO 3D e SOMBRA BRANCA -->
+    <div class="radio-header">
+      <div class="title-wrapper">
+        <div class="radio-title">
+          <div class="radio-title-main" data-text="🎧 RÁDIO PILAR">🎧 RÁDIO PILAR</div>
+          <div class="radio-title-web" data-text="JAGUARARI WEB">JAGUARARI WEB</div>
+        </div>
+        <!-- Bolinha "AO VIVO" (inicialmente escondida, será mostrada quando a stream estiver tocando) -->
+        <div id="liveBadge" class="live-badge hidden-badge">
+          <span class="live-dot"></span>
+          <span class="live-text">AO VIVO</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Área central com botão PLAY grande e slogan -->
+    <div class="center-area">
+      <!-- Botão play com borda e ícone brancos -->
+      <button class="play-button" id="playPauseBtn" aria-label="Ouvir rádio">
+        ▶️
+      </button>
+
+      <!-- Slogan em cor PRATA METÁLICA (mantido) -->
+      <div class="slogan" id="statusText">
+        🎙️ A rádio que faz a diferença
+      </div>
+    </div>
+
+    <!-- Controle de volume com alto-falante animado -->
+    <div style="margin-bottom: 0.5rem;">
+      <div class="volume-control">
+        <span class="speaker-icon">🔊</span>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.8">
+        <span class="volume-icon" id="volPercentLabel">80%</span>
+      </div>
+      <div id="errorInfo" class="error-message" style="display: none;"></div>
+      <div class="credit-line">
+        🔊 Transmissão 24h • Do estúdio para você
+      </div>
+    </div>
+  </div>
+
+  <audio id="radioStream" preload="none" crossorigin="anonymous"></audio>
+
+  <script>
+    (function() {
+      const STREAM_URL = "https://stream.zeno.fm/wgjyoktt9zyuv";
+      
+      const audio = document.getElementById('radioStream');
+      const playBtn = document.getElementById('playPauseBtn');
+      const statusDiv = document.getElementById('statusText');
+      const volumeSlider = document.getElementById('volumeSlider');
+      const errorInfoDiv = document.getElementById('errorInfo');
+      const volPercentSpan = document.getElementById('volPercentLabel');
+      const liveBadge = document.getElementById('liveBadge');
+      
+      let isPlaying = false;
+      let isConnecting = false;
+      let reconnectAttempt = 0;
+      let errorTimeout = null;
+      
+      // Função para controlar a exibição do badge AO VIVO (bolinha vermelha)
+      function setLiveBadgeVisible(visible) {
+        if (visible) {
+          liveBadge.classList.remove('hidden-badge');
+        } else {
+          liveBadge.classList.add('hidden-badge');
+        }
+      }
+      
+      audio.volume = 0.8;
+      volumeSlider.value = "0.8";
+      if (volPercentSpan) volPercentSpan.innerText = "80%";
+      
+      function updateVolumeUI() {
+        const vol = audio.volume;
+        volumeSlider.value = vol;
+        if (volPercentSpan) volPercentSpan.innerText = `${Math.round(vol * 100)}%`;
+      }
+      
+      volumeSlider.addEventListener('input', (e) => {
+        const newVol = parseFloat(e.target.value);
+        audio.volume = newVol;
+        updateVolumeUI();
+      });
+      
+      function hideError() {
+        if (errorTimeout) clearTimeout(errorTimeout);
+        errorInfoDiv.style.display = 'none';
+        errorInfoDiv.innerText = '';
+      }
+      
+      function showError(msg, isTemporary = true) {
+        errorInfoDiv.innerText = msg;
+        errorInfoDiv.style.display = 'block';
+        if (isTemporary) {
+          if (errorTimeout) clearTimeout(errorTimeout);
+          errorTimeout = setTimeout(() => {
+            if (errorInfoDiv) errorInfoDiv.style.display = 'none';
+          }, 5500);
+        }
+      }
+      
+      function updateUI() {
+        if (isPlaying) {
+          playBtn.innerHTML = '⏸️';
+          statusDiv.innerHTML = '🔴 AO VIVO • A rádio que faz a diferença';
+          statusDiv.style.background = "linear-gradient(135deg, #E8E8E8, #C0C0C0, #A8A8A8, #D4D4D4)";
+          statusDiv.style.webkitBackgroundClip = "text";
+          statusDiv.style.backgroundClip = "text";
+          statusDiv.style.color = "transparent";
+          playBtn.classList.add('playing-pulse');
+          // Mostra a bolinha vermelha "AO VIVO" ao lado do nome
+          setLiveBadgeVisible(true);
+        } else {
+          playBtn.innerHTML = '▶️';
+          if (isConnecting) {
+            statusDiv.innerHTML = '🔄 Conectando ao estúdio...';
+            statusDiv.style.background = "linear-gradient(135deg, #E8E8E8, #C0C0C0, #A8A8A8, #D4D4D4)";
+            statusDiv.style.webkitBackgroundClip = "text";
+            statusDiv.style.backgroundClip = "text";
+            statusDiv.style.color = "transparent";
+          } else {
+            statusDiv.innerHTML = '🎙️ A rádio que faz a diferença';
+            statusDiv.style.background = "linear-gradient(135deg, #E8E8E8, #C0C0C0, #A8A8A8, #D4D4D4)";
+            statusDiv.style.webkitBackgroundClip = "text";
+            statusDiv.style.backgroundClip = "text";
+            statusDiv.style.color = "transparent";
+          }
+          playBtn.classList.remove('playing-pulse');
+          // Esconde a bolinha vermelha quando não estiver tocando
+          setLiveBadgeVisible(false);
+        }
+      }
+      
+      function stopPlayback(resetState = true) {
+        if (audio.src) {
+          audio.pause();
+          if (resetState) audio.src = "";
+        }
+        isPlaying = false;
+        isConnecting = false;
+        updateUI();
+      }
+      
+      function startPlayback() {
+        if (isConnecting || isPlaying) return;
+        
+        isConnecting = true;
+        updateUI();
+        hideError();
+        
+        audio.src = STREAM_URL;
+        audio.load();
+        
+        const loadTimeout = setTimeout(() => {
+          if (isConnecting && !isPlaying) {
+            showError("O estúdio está demorando. Verifique sua internet.", true);
+            stopPlayback(false);
+            isConnecting = false;
+            updateUI();
+            setLiveBadgeVisible(false);
+          }
+        }, 13000);
+        
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            clearTimeout(loadTimeout);
+            isConnecting = false;
+            isPlaying = true;
+            reconnectAttempt = 0;
+            updateUI();
+            // Bolinha AO VIVO já está true pelo updateUI
+          }).catch(error => {
+            console.warn("Stream error:", error);
+            clearTimeout(loadTimeout);
+            isConnecting = false;
+            isPlaying = false;
+            updateUI();
+            setLiveBadgeVisible(false);
+            let errorMsg = "";
+            if (error.name === "NotAllowedError") {
+              errorMsg = "🎵 Clique no botão novamente para autorizar.";
+            } else if (error.name === "NetworkError") {
+              errorMsg = "Erro de rede. Verifique sua conexão.";
+            } else {
+              errorMsg = "Stream temporariamente indisponível. Tente novamente.";
+            }
+            showError(errorMsg, true);
+            audio.src = "";
+          });
+        }
+      }
+      
+      function togglePlay() {
+        if (isPlaying) {
+          stopPlayback(true);
+          hideError();
+          setLiveBadgeVisible(false);
+        } else {
+          if (!isConnecting) startPlayback();
+        }
+      }
+      
+      playBtn.addEventListener('click', togglePlay);
+      playBtn.addEventListener('touchstart', (e) => {
+        if (document.activeElement !== playBtn) {
+          e.preventDefault();
+          togglePlay();
+        }
+      });
+      
+      audio.addEventListener('playing', () => {
+        isConnecting = false;
+        isPlaying = true;
+        updateUI();
+        setLiveBadgeVisible(true);
+        hideError();
+        reconnectAttempt = 0;
+      });
+      
+      audio.addEventListener('pause', () => {
+        if (!isPlaying && !isConnecting) return;
+        if (isPlaying && !audio.ended) {
+          isPlaying = false;
+          updateUI();
+          setLiveBadgeVisible(false);
+        }
+      });
+      
+      audio.addEventListener('waiting', () => {
+        if (isPlaying) statusDiv.innerHTML = '⏳ Equalizando sinal...';
+      });
+      
+      audio.addEventListener('error', (e) => {
+        console.error("Audio error", e);
+        let errorMessage = "⚠️ Sinal do estúdio instável. ";
+        if (audio.error) {
+          switch(audio.error.code) {
+            case MediaError.MEDIA_ERR_NETWORK:
+              errorMessage += "Problema de rede. Reconectando...";
+              break;
+            case MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED:
+              errorMessage += "Formato não suportado.";
+              break;
+            default:
+              errorMessage += "Erro no streaming.";
+          }
+        } else {
+          errorMessage += "Falha na transmissão.";
+        }
+        showError(errorMessage, true);
+        setLiveBadgeVisible(false);
+        
+        if (isPlaying && reconnectAttempt < 2) {
+          reconnectAttempt++;
+          setTimeout(() => {
+            if (!isPlaying && !isConnecting) startPlayback();
+            else if (isPlaying && audio.paused) startPlayback();
+          }, 2000);
+        } else {
+          stopPlayback(true);
+        }
+      });
+      
+      window.addEventListener('beforeunload', () => {
+        if (audio) { audio.pause(); audio.src = ""; }
+      });
+      
+      if (audio) {
+        audio.setAttribute('playsinline', '');
+        audio.setAttribute('webkit-playsinline', '');
+      }
+      
+      // Criar gotas de tinta espalhadas
+      const paintDropsContainer = document.getElementById('paintDrops');
+      const dropColors = ['#9b30ff', '#ff2d75', '#1e90ff', '#ff3040', '#ffcc00', '#ff69b4', '#ff8c00'];
+      for (let i = 0; i < 80; i++) {
+        const drop = document.createElement('div');
+        drop.className = 'drop';
+        const size = 8 + Math.random() * 35;
+        drop.style.width = size + 'px';
+        drop.style.height = size + 'px';
+        drop.style.left = Math.random() * 100 + '%';
+        drop.style.top = Math.random() * 100 + '%';
+        drop.style.backgroundColor = dropColors[Math.floor(Math.random() * dropColors.length)];
+        drop.style.animationDelay = Math.random() * 12 + 's';
+        drop.style.animationDuration = 6 + Math.random() * 10 + 's';
+        paintDropsContainer.appendChild(drop);
+      }
+      
+      updateVolumeUI();
+      setLiveBadgeVisible(false);
+      console.log("✅ Rádio Pilar Jaguarari Web - Nome em 3D com sombra branca, bolinha AO VIVO ativa");
+    })();
+  </script>
+</body>
+</html>
+```
